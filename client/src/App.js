@@ -55,7 +55,7 @@ function App() {
   const handleUpdateTask = (id, completed) => {
     axios.put(`http://localhost:5000/tasks/${id}`, { completed: !completed })
       .then(response => {
-        setTasks(prev => prev.map(t => t._id === id ? response.data : t));
+        setTasks(prev => prev.map(t => t._id === id ? { ...t, completed: !t.completed } : t));
       })
       .catch(err => console.error("Error updating task:", err));
   }
@@ -76,7 +76,7 @@ function App() {
             {task.title} - {task.completed? "Completed" : "Not Completed"} -  
             <button className="btn btn-success" onClick={() => axios.put(`http://localhost:5000/tasks/${task._id}`, { completed: !task.completed })
               .then(response => {
-                setTasks(prev => prev.map(t => t._id === task._id ? response.data : t));
+                setTasks(prev => prev.map(t => t._id === task._id ? { ...t, completed: !t.completed } : t));
               })
               .catch(err => console.error("Error updating task:", err))}
             > {task.completed? "Incomplete" : "Complete"} </button>
@@ -86,6 +86,9 @@ function App() {
               })
               .catch(err => console.error("Error deleting task:", err))}
             > Delete </button>
+
+            <button></button>
+
           </li>
         ))}
       </ul>
